@@ -16,7 +16,7 @@ ball_y = 60
 vx = 1
 vy = 1
 
-# スコアの表示
+# スコア
 score = 0
 
 # ゲームオーバーのフラグ
@@ -39,23 +39,23 @@ reset_game()
 def update():
     global pad_x, ball_x, ball_y, vx, vy, score, game_over
 
-    # --- パドルの操作 ---
+    # パドルの操作
     if pyxel.btn(pyxel.KEY_LEFT):
         pad_x -= 2
     if pyxel.btn(pyxel.KEY_RIGHT):
         pad_x += 2
 
-    # --- ボールの移動 ---
+    # ボールの移動
     ball_x += vx
     ball_y += vy
 
-    # --- 壁との反射 ---
+    # 壁との反射
     if ball_x < 0 or ball_x > W - 3:
         vx = -vx
     if ball_y < 0:
         vy = -vy
 
-    # --- パドルとの当たり判定 ---    
+    # パドルとの当たり判定    
     if ((pad_x <= ball_x and ball_x <= pad_x + pad_w) and
         (pad_y - 3 <= ball_y and ball_y <= pad_y)):
         score += 1
@@ -70,6 +70,7 @@ def update():
         reset_game()
 
 def draw():
+    # 画面を初期化
     pyxel.cls(0)
 
     if game_over:
@@ -79,13 +80,13 @@ def draw():
         pyxel.text(47, 90, "Press R to Retry", 7)
         
     else:
-        # パドル
+        # パドルの描画
         pyxel.rect(pad_x, pad_y, pad_w, pad_h, 5)
 
-        # ボール
+        # ボールの描画
         pyxel.rect(ball_x, ball_y, 3, 3, 10)
 
-        # スコア
+        # スコアを表示
         pyxel.text(120, 10, "score:" + str(score), 7)
 
 pyxel.init(W, H, title="PONG_Game")
